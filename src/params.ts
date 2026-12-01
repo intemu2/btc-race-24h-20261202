@@ -1,21 +1,21 @@
-// Konstanta Algo DIP-RE 40/200 (dip-entry + re-entry berfilter tren).
-// Beli $1.000 dalam 5 slice $200 begitu close turun 0,40% dari high 180 bar
+// Konstanta Algo DIP-RE 30/150 (dip-entry + re-entry berfilter tren).
+// Beli $1.000 dalam 5 slice $200 begitu close turun 0,30% dari high 180 bar
 // terakhir DAN close di atas SMA200 (filter tren; sebelum 200 bar,
-// pass-through), lalu pegang sampai close naik 2,00% dari harga beli
+// pass-through), lalu pegang sampai close naik 1,50% dari harga beli
 // rata-rata, keluar dalam 5 slice. Setelah exit penuh, boleh masuk lagi
 // di dip berikutnya (cooldown 0 bar), maks 2 round trip per window.
 // Fallback bar 1200 hanya bila belum pernah masuk sama sekali.
-// Dipilih dari grid 40 kombinasi + putaran 2 (20 kombinasi): dev +$41,57,
-// 20 trade, DD 1,26%, rolling 720-bar 6/7 positif; mengalahkan Kala Senja
-// T3% (+$30,30) di dev. Catatan: uji mandiri S1b -$2,57 (paruh kedua dev
-// negatif untuk semua kandidat, B&H pun -$2,30) — lihat README.
+// VARIAN ROBUST: dipilih Firt 2 Des 06:52 WIB atas pemenang dev +$41,57
+// (D=0,40%/T=2,00%, gagal uji mandiri S1b -$2,57). Varian ini dev +$27,55,
+// 20 trade, DD 1,40%, lolos uji mandiri: S1a +$27,55 / S1b +$5,41 /
+// rolling 720-bar 7/7 positif (median +$27,55). Grid ronde 2 baris #9.
 // Semua nilai uang dalam quote units protokol (1 USDC = 1_000_000 units);
 // harga close dalam skala 1e5; qty dalam 1e-8 BTC.
 export const SYMBOL = 'CBBTC';
 export const LOOKBACK = 180; // bar untuk high dip
-export const DIP_BPS = 40; // trigger: close <= high * (1 - 40bps)
+export const DIP_BPS = 30; // trigger: close <= high * (1 - 30bps)
 export const SMA_BARS = 200; // filter tren: close > SMA200
-export const TP_BPS = 200; // keluar: close >= avgBuy * (1 + 200bps)
+export const TP_BPS = 150; // keluar: close >= avgBuy * (1 + 150bps)
 export const ENTRY_SLICES = 5; // jumlah slice entry
 export const PIECE_UNITS = 200_000_000n; // $200 per slice
 export const EXIT_SLICES = 5; // jumlah slice keluar
