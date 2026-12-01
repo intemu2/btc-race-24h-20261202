@@ -121,6 +121,13 @@ export function decide(state: BarsState, idx: number): Order | null {
       if (coolOk) {
         phase = 'entering';
         entryStart = idx;
+        // Reset penghitung per-trip (bug: tanpa reset, slicesDone trip 1
+        // (=5) membuat entering trip 2 langsung selesai tanpa beli).
+        slicesDone = 0;
+        spentTotal = 0n;
+        qtyFilled = 0n;
+        avgBuy = 0n;
+        exitSlicesDone = 0;
       } else {
         return null;
       }
